@@ -1,28 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sandra Moscoso</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
   <style>
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
 
     :root {
-      --navy:      #0F2D52;
-      --sky:       #2B8CC4;
+      --navy: #1e7bed;
+      --sky: #2B8CC4;
       --sky-light: #D6EAFA;
-      --gold:      #E07C3C;
+      --gold: #E07C3C;
       --off-white: #F7F8FA;
-      --text:      #1A2535;
-      --muted:     #5A6A7E;
-      --border:    #DDE3EC;
+      --text: #1A2535;
+      --muted: #5A6A7E;
+      --border: #DDE3EC;
     }
 
     html {
@@ -52,8 +56,8 @@
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 70% 60% at 20% 120%, rgba(43,140,196,0.25) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 80% -10%, rgba(43,140,196,0.18) 0%, transparent 55%);
+        radial-gradient(ellipse 70% 60% at 20% 120%, rgba(43, 140, 196, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% -10%, rgba(43, 140, 196, 0.18) 0%, transparent 55%);
       pointer-events: none;
     }
 
@@ -70,7 +74,7 @@
       color: #fff;
       letter-spacing: -1px;
       margin-bottom: 24px;
-      border: 3px solid rgba(255,255,255,0.15);
+      border: 3px solid rgba(255, 255, 255, 0.15);
       position: relative;
     }
 
@@ -87,7 +91,7 @@
       margin-top: 12px;
       font-size: clamp(0.95rem, 2.5vw, 1.15rem);
       font-weight: 400;
-      color: rgba(255,255,255,0.72);
+      color: rgba(255, 255, 255, 0.72);
       letter-spacing: 0.2px;
       position: relative;
     }
@@ -96,8 +100,8 @@
       display: inline-block;
       margin-top: 20px;
       padding: 6px 16px;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 100px;
       font-size: 0.78rem;
       font-weight: 600;
@@ -183,9 +187,17 @@
       height: 4px;
     }
 
-    .card:nth-child(1)::before { background: var(--sky); }
-    .card:nth-child(2)::before { background: var(--gold); }
-    .card:nth-child(3)::before { background: var(--navy); }
+    .card:nth-child(1)::before {
+      background: var(--sky);
+    }
+
+    .card:nth-child(2)::before {
+      background: var(--gold);
+    }
+
+    .card:nth-child(3)::before {
+      background: var(--navy);
+    }
 
     .card-num {
       display: inline-block;
@@ -219,7 +231,7 @@
       color: var(--text);
     }
 
-    .about-block p + p {
+    .about-block p+p {
       margin-top: 14px;
     }
 
@@ -264,12 +276,14 @@
       .about-block {
         padding: 24px 20px;
       }
+
       .cards {
         grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
+
 <body>
 
   <!-- ── HERO ──────────────────────────────────── -->
@@ -290,8 +304,10 @@
       <p class="section-label">About</p>
       <h2>Building better systems,<br>one connection at a time.</h2>
       <div class="about-block">
-        <p>Program leader with extensive experience implementing technology and capacity building programs in public and private sectors.</p>
-        <p>Demonstrated expertise in program design and implementation by starting with a clear understanding of the&nbsp;"Why".</p>
+        <p>Program leader with extensive experience implementing technology and capacity building programs in public and
+          private sectors.</p>
+        <p>Demonstrated expertise in program design and implementation by starting with a clear understanding of
+          the&nbsp;"Why".</p>
       </div>
     </section>
 
@@ -324,7 +340,8 @@
       <p class="section-label">Philosophy</p>
       <h2>Leading with "Why"</h2>
       <div class="quote-block">
-        <p>"Great programs don't start with a plan — they start with a purpose. When you understand why something matters, the how becomes clear."</p>
+        <p>"Great programs don't start with a plan — they start with a purpose. When you understand why something
+          matters, the how becomes clear."</p>
       </div>
     </section>
 
@@ -336,4 +353,5 @@
   </footer>
 
 </body>
+
 </html>
