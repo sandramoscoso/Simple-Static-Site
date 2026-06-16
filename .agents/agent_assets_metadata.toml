@@ -1,0 +1,8 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "yp5Dg16kfWQhdjB5Ky5qq"
+uri = "file://sandra-moscoso-website.zip"
+type = "unspecified"
+title = "Sandra Moscoso — Personal Website (index.html)"

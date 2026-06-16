@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandra Moscoso</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy:      #0F2D52;
+      --sky:       #2B8CC4;
+      --sky-light: #D6EAFA;
+      --gold:      #E07C3C;
+      --off-white: #F7F8FA;
+      --text:      #1A2535;
+      --muted:     #5A6A7E;
+      --border:    #DDE3EC;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      background-color: var(--off-white);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── HEADER / HERO ─────────────────────────────── */
+    header {
+      background: var(--navy);
+      padding: 72px 24px 64px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 20% 120%, rgba(43,140,196,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% -10%, rgba(43,140,196,0.18) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky) 0%, #1A5E8C 100%);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+      border: 3px solid rgba(255,255,255,0.15);
+      position: relative;
+    }
+
+    header h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      position: relative;
+    }
+
+    .tagline {
+      margin-top: 12px;
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      font-weight: 400;
+      color: rgba(255,255,255,0.72);
+      letter-spacing: 0.2px;
+      position: relative;
+    }
+
+    .field-badge {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 6px 16px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--sky-light);
+      position: relative;
+    }
+
+    /* ── ACCENT DIVIDER ─────────────────────────────── */
+    .accent-bar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--sky) 0%, var(--gold) 60%, var(--sky) 100%);
+    }
+
+    /* ── MAIN CONTENT ──────────────────────────────── */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ── SECTIONS ──────────────────────────────────── */
+    section {
+      margin-top: 60px;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sky);
+      margin-bottom: 14px;
+    }
+
+    section h2 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.3px;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    section p {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ── HORIZONTAL RULE ──────────────────────────── */
+    .rule {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin-top: 60px;
+    }
+
+    /* ── EXCITEMENT CARDS ──────────────────────────── */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 4px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+    }
+
+    .card:nth-child(1)::before { background: var(--sky); }
+    .card:nth-child(2)::before { background: var(--gold); }
+    .card:nth-child(3)::before { background: var(--navy); }
+
+    .card-num {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+
+    /* ── ABOUT ─────────────────────────────────────── */
+    .about-block {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px 32px;
+      margin-top: 4px;
+    }
+
+    .about-block p {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .about-block p + p {
+      margin-top: 14px;
+    }
+
+    /* ── HIGHLIGHT QUOTE ───────────────────────────── */
+    .quote-block {
+      border-left: 4px solid var(--sky);
+      padding: 20px 26px;
+      background: var(--sky-light);
+      border-radius: 0 12px 12px 0;
+      margin-top: 4px;
+    }
+
+    .quote-block p {
+      font-size: 1.12rem;
+      font-weight: 500;
+      color: var(--navy);
+      line-height: 1.65;
+      font-style: italic;
+    }
+
+    /* ── FOOTER ─────────────────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    footer p {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    footer span {
+      color: var(--sky);
+      font-weight: 600;
+    }
+
+    /* ── RESPONSIVE ─────────────────────────────────── */
+    @media (max-width: 520px) {
+      .about-block {
+        padding: 24px 20px;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ──────────────────────────────────── -->
+  <header>
+    <div class="avatar">SM</div>
+    <h1>Sandra Moscoso</h1>
+    <p class="tagline">Community addict and human connector</p>
+    <div class="field-badge">Good Government</div>
+  </header>
+
+  <div class="accent-bar"></div>
+
+  <!-- ── MAIN ──────────────────────────────────── -->
+  <main>
+
+    <!-- About -->
+    <section>
+      <p class="section-label">About</p>
+      <h2>Building better systems,<br>one connection at a time.</h2>
+      <div class="about-block">
+        <p>Program leader with extensive experience implementing technology and capacity building programs in public and private sectors.</p>
+        <p>Demonstrated expertise in program design and implementation by starting with a clear understanding of the&nbsp;"Why".</p>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Upskilling Labs -->
+    <section>
+      <p class="section-label">What I'm excited about</p>
+      <h2>My focus at Upskilling Labs</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="card-num">01</span>
+          <h3>AI Literacy for All</h3>
+        </div>
+        <div class="card">
+          <span class="card-num">02</span>
+          <h3>Building Networks</h3>
+        </div>
+        <div class="card">
+          <span class="card-num">03</span>
+          <h3>Building Confidence</h3>
+        </div>
+      </div>
+    </section>
+
+    <hr class="rule" />
+
+    <!-- Philosophy -->
+    <section>
+      <p class="section-label">Philosophy</p>
+      <h2>Leading with "Why"</h2>
+      <div class="quote-block">
+        <p>"Great programs don't start with a plan — they start with a purpose. When you understand why something matters, the how becomes clear."</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────── -->
+  <footer>
+    <p>Made with intention &nbsp;·&nbsp; <span>Sandra Moscoso</span> &nbsp;·&nbsp; 2025</p>
+  </footer>
+
+</body>
+</html>
