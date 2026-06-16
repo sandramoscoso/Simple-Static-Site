@@ -6,7 +6,9 @@
   <title>Sandra Moscoso</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -15,14 +17,19 @@
     }
 
     :root {
-      --navy:      #0F2D52;
-      --sky:       #2B8CC4;
-      --sky-light: #D6EAFA;
-      --gold:      #E07C3C;
-      --off-white: #F7F8FA;
-      --text:      #1A2535;
-      --muted:     #5A6A7E;
-      --border:    #DDE3EC;
+      --pink-100: #fff2f8;
+      --pink-200: #f7d6e6;
+      --pink-300: #f2accf;
+      --pink-400: #e98abf;
+      --pink-500: #cf5c98;
+      --rose: #7d2b50;
+      --plum: #4d2a45;
+      --gold: #d9b46a;
+      --cream: #fffafc;
+      --text: #3a2941;
+      --muted: #6d5a73;
+      --border: #eed7e5;
+      --shadow: 0 18px 45px rgba(77, 42, 69, 0.08);
     }
 
     html {
@@ -30,148 +37,187 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: 'Inter', sans-serif;
       font-size: 16px;
       line-height: 1.6;
-      background-color: var(--off-white);
+      background:
+        radial-gradient(circle at top, var(--pink-100) 0%, #fff 58%, #fffafc 100%);
       color: var(--text);
       -webkit-font-smoothing: antialiased;
     }
 
     /* ── HEADER / HERO ─────────────────────────────── */
     header {
-      background: var(--navy);
-      padding: 72px 24px 64px;
+      background:
+        linear-gradient(135deg, #fce6f1 0%, #f8d5e8 48%, #f6c9e1 100%);
+      padding: 88px 24px 76px;
       text-align: center;
       position: relative;
       overflow: hidden;
+      border-bottom: 1px solid rgba(125, 43, 80, 0.08);
+    }
+
+    header::before,
+    header::after {
+      content: '';
+      position: absolute;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: 0.7;
     }
 
     header::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 70% 60% at 20% 120%, rgba(43,140,196,0.25) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 80% -10%, rgba(43,140,196,0.18) 0%, transparent 55%);
-      pointer-events: none;
+      width: 260px;
+      height: 260px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 70%);
+      top: -60px;
+      left: -40px;
+    }
+
+    header::after {
+      width: 180px;
+      height: 180px;
+      background: radial-gradient(circle, rgba(217, 180, 106, 0.18) 0%, rgba(217, 180, 106, 0) 72%);
+      right: -30px;
+      bottom: -40px;
+    }
+
+    .hero-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
 
     .avatar {
-      width: 96px;
-      height: 96px;
+      width: 110px;
+      height: 110px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--sky) 0%, #1A5E8C 100%);
+      background:
+        radial-gradient(circle at 30% 30%, #fff 0%, #f7dff0 18%, #e98abf 56%, #7d2b50 100%);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
-      font-weight: 700;
+      font-size: 38px;
+      font-weight: 800;
       color: #fff;
-      letter-spacing: -1px;
-      margin-bottom: 24px;
-      border: 3px solid rgba(255,255,255,0.15);
-      position: relative;
+      letter-spacing: 1px;
+      margin-bottom: 22px;
+      border: 4px solid rgba(255, 255, 255, 0.75);
+      box-shadow: inset 0 1px 10px rgba(255, 255, 255, 0.22), 0 12px 28px rgba(125, 43, 80, 0.18);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--rose);
+      margin-bottom: 10px;
     }
 
     header h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5vw, 4rem);
       font-weight: 700;
-      color: #fff;
-      letter-spacing: -0.5px;
-      line-height: 1.15;
+      color: var(--plum);
+      letter-spacing: 0.5px;
+      line-height: 0.9;
       position: relative;
     }
 
     .tagline {
-      margin-top: 12px;
-      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
-      font-weight: 400;
-      color: rgba(255,255,255,0.72);
-      letter-spacing: 0.2px;
+      margin-top: 14px;
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 500;
+      color: rgba(77, 42, 69, 0.74);
+      letter-spacing: 0.18px;
       position: relative;
     }
 
     .field-badge {
       display: inline-block;
-      margin-top: 20px;
-      padding: 6px 16px;
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 100px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 1.2px;
+      margin-top: 18px;
+      padding: 9px 18px;
+      background: linear-gradient(90deg, #fff 0%, #fff7fb 100%);
+      border: 1px solid rgba(125, 43, 80, 0.12);
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--sky-light);
-      position: relative;
+      color: var(--rose);
+      box-shadow: 0 8px 18px rgba(125, 43, 80, 0.08);
     }
 
     /* ── ACCENT DIVIDER ─────────────────────────────── */
     .accent-bar {
-      height: 5px;
-      background: linear-gradient(90deg, var(--sky) 0%, var(--gold) 60%, var(--sky) 100%);
+      height: 8px;
+      background: linear-gradient(90deg, var(--pink-500) 0%, var(--gold) 50%, var(--pink-300) 100%);
     }
 
     /* ── MAIN CONTENT ──────────────────────────────── */
     main {
-      max-width: 760px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 24px 80px;
     }
 
     /* ── SECTIONS ──────────────────────────────────── */
     section {
-      margin-top: 60px;
+      margin-top: 62px;
     }
 
     .section-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 2px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--sky);
-      margin-bottom: 14px;
+      color: var(--pink-500);
+      margin-bottom: 12px;
     }
 
     section h2 {
-      font-size: 1.55rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
       font-weight: 700;
-      color: var(--navy);
-      letter-spacing: -0.3px;
+      color: var(--plum);
+      letter-spacing: 0.3px;
       margin-bottom: 16px;
-      line-height: 1.2;
+      line-height: 1;
     }
 
     section p {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 400;
       color: var(--muted);
-      line-height: 1.75;
+      line-height: 1.8;
     }
 
     /* ── HORIZONTAL RULE ──────────────────────────── */
     .rule {
       border: none;
       border-top: 1px solid var(--border);
-      margin-top: 60px;
+      margin-top: 58px;
     }
 
     /* ── EXCITEMENT CARDS ──────────────────────────── */
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 16px;
-      margin-top: 4px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 8px;
     }
 
     .card {
-      background: #fff;
+      background: linear-gradient(180deg, #fff 0%, #fff8fb 100%);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 18px;
       padding: 28px 22px;
       position: relative;
       overflow: hidden;
+      box-shadow: var(--shadow);
     }
 
     .card::before {
@@ -180,41 +226,50 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 4px;
+      height: 6px;
+      background: linear-gradient(90deg, var(--pink-500), var(--gold));
     }
 
-    .card:nth-child(1)::before { background: var(--sky); }
-    .card:nth-child(2)::before { background: var(--gold); }
-    .card:nth-child(3)::before { background: var(--navy); }
+    .card::after {
+      content: '';
+      position: absolute;
+      width: 72px;
+      height: 72px;
+      background: radial-gradient(circle, rgba(233, 138, 191, 0.12) 0%, rgba(233, 138, 191, 0) 70%);
+      right: -15px;
+      bottom: -15px;
+      pointer-events: none;
+    }
 
     .card-num {
       display: inline-block;
       font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
+      font-weight: 800;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
+      color: var(--pink-500);
+      margin-bottom: 12px;
     }
 
     .card h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--navy);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--plum);
       line-height: 1.3;
     }
 
     /* ── ABOUT ─────────────────────────────────────── */
     .about-block {
-      background: #fff;
+      background: linear-gradient(180deg, #fff 0%, #fff8fb 100%);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px 32px;
-      margin-top: 4px;
+      border-radius: 22px;
+      padding: 34px;
+      margin-top: 8px;
+      box-shadow: var(--shadow);
     }
 
     .about-block p {
-      font-size: 1.08rem;
+      font-size: 1.02rem;
       line-height: 1.8;
       color: var(--text);
     }
@@ -225,18 +280,19 @@
 
     /* ── HIGHLIGHT QUOTE ───────────────────────────── */
     .quote-block {
-      border-left: 4px solid var(--sky);
-      padding: 20px 26px;
-      background: var(--sky-light);
-      border-radius: 0 12px 12px 0;
-      margin-top: 4px;
+      border-left: 5px solid var(--pink-500);
+      padding: 22px 26px;
+      background: linear-gradient(90deg, #fff7fb 0%, #fff 100%);
+      border-radius: 0 16px 16px 0;
+      margin-top: 8px;
+      box-shadow: inset 0 0 0 1px var(--border);
     }
 
     .quote-block p {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       font-weight: 500;
-      color: var(--navy);
-      line-height: 1.65;
+      color: var(--plum);
+      line-height: 1.75;
       font-style: italic;
     }
 
@@ -244,28 +300,43 @@
     footer {
       text-align: center;
       padding: 32px 24px;
-      border-top: 1px solid var(--border);
       background: #fff;
+      border-top: 1px solid var(--border);
     }
 
     footer p {
       font-size: 0.82rem;
       color: var(--muted);
-      font-weight: 400;
+      font-weight: 500;
     }
 
     footer span {
-      color: var(--sky);
-      font-weight: 600;
+      color: var(--pink-500);
+      font-weight: 700;
     }
 
     /* ── RESPONSIVE ─────────────────────────────────── */
-    @media (max-width: 520px) {
+    @media (max-width: 640px) {
+      header {
+        padding: 72px 20px 60px;
+      }
+
+      .avatar {
+        width: 96px;
+        height: 96px;
+        font-size: 32px;
+      }
+
       .about-block {
         padding: 24px 20px;
       }
+
       .cards {
         grid-template-columns: 1fr;
+      }
+
+      section h2 {
+        font-size: 1.75rem;
       }
     }
   </style>
@@ -274,10 +345,13 @@
 
   <!-- ── HERO ──────────────────────────────────── -->
   <header>
-    <div class="avatar">SM</div>
-    <h1>Sandra Moscoso</h1>
-    <p class="tagline">Community addict and human connector</p>
-    <div class="field-badge">Good Government</div>
+    <div class="hero-shell">
+      <div class="avatar">SM</div>
+      <p class="eyebrow">Creative strategist</p>
+      <h1>Sandra Moscoso</h1>
+      <p class="tagline">Community builder, connector, and big-idea storyteller</p>
+      <div class="field-badge">Good Government</div>
+    </div>
   </header>
 
   <div class="accent-bar"></div>
@@ -288,7 +362,7 @@
     <!-- About -->
     <section>
       <p class="section-label">About</p>
-      <h2>Building better systems,<br>one connection at a time.</h2>
+      <h2>Building bold systems with heart.</h2>
       <div class="about-block">
         <p>Program leader with extensive experience implementing technology and capacity building programs in public and private sectors.</p>
         <p>Demonstrated expertise in program design and implementation by starting with a clear understanding of the&nbsp;"Why".</p>
@@ -322,9 +396,9 @@
     <!-- Philosophy -->
     <section>
       <p class="section-label">Philosophy</p>
-      <h2>Leading with "Why"</h2>
+      <h2>Leading with “Why”</h2>
       <div class="quote-block">
-        <p>"Great programs don't start with a plan — they start with a purpose. When you understand why something matters, the how becomes clear."</p>
+        <p>“Great programs don't start with a plan — they start with a purpose. When you understand why something matters, the how becomes clear.”</p>
       </div>
     </section>
 
